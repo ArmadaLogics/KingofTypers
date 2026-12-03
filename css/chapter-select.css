@@ -136,6 +136,11 @@
   position:absolute; bottom:0; left:50%; width:auto; height:100%; max-width:none; transform:translateX(-50%);
   filter:drop-shadow(4px 7px 0 #090b0960);
 }
+#chapter-selection .kw-portrait-cover { width:100%; object-fit:cover; object-position:center 54%; }
+#chapter-selection .kw-card-spaced-portrait .kw-art { background:#110b17; }
+#chapter-selection .kw-card-spaced-portrait .kw-portrait {
+  width:100%; height:100%; object-fit:contain; filter:none;
+}
 #chapter-selection .kw-art::after {
   content:""; position:absolute; inset:0;
   background:linear-gradient(0deg,#101715 0%,transparent 32%),

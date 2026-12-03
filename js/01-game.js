@@ -2459,8 +2459,8 @@ function plateLift(m){
   const ice=icePlateRise0(m);
   /* brood eggs and hatchlings keep their own authored heights; a door, a lamp or anything
      with no body sheet keeps where the old centred-at-70 plate's bottom edge already was */
-  const base = m.broodEgg ? 90 : m.broodBaby ? 65
-             : SHEET[m.sheet] ? headOf(m)+PLQ_AIR : 44;
+  const base = m.previewPlateLift || (m.broodEgg ? 90 : m.broodBaby ? 65
+             : SHEET[m.sheet] ? headOf(m)+PLQ_AIR : 44);
   return Math.max(base, ice>0 ? 70+ice : 0) + (m.z||0);
 }
 function icePlateRise0(m){
@@ -9459,7 +9459,8 @@ function spawnMob(tier, atLane, exactPoint){
       const c=cellAt(W,exactPoint.x+dx,exactPoint.y+dy);
       return !!c&&c.walk&&c.level===level&&!['water','door','blight'].includes(c.t);
     })) return false;
-    if(Math.hypot(exactPoint.x-P.x,exactPoint.y-P.y)<190+Math.max(0,radius-30)) return false;
+    const minPlayerDistance=exactPoint.minPlayerDistance??(190+Math.max(0,radius-30));
+    if(Math.hypot(exactPoint.x-P.x,exactPoint.y-P.y)<minPlayerDistance) return false;
     if(mobs.some(m=>!m.dead&&!m.door&&!m.sheep&&Math.hypot(m.x-exactPoint.x,m.y-exactPoint.y)<radius+(m.radius||30)+8)) return false;
   }
   /* `tier` here is the MOBDEF KEY, and for half the roster that is not a word tier
@@ -11386,6 +11387,7 @@ function update(dt){
       if(mb.hitT>0) mb.hitT=Math.max(0,mb.hitT-dt);
       if(broodEggTick(mb,dt) || broodBossTick(mb,dt)) continue;
       if(mb.mino && minoTick(mb,dt)) continue;   /* v80: HORN AND HOOF */
+      if(mb.wraithPractice || window.IceMageDummy?.tick(mb)) continue;
       if(mb.turt && turtTick(mb,dt)) continue;   /* v81: SHELL GAME */
       if(mb.lancer && lancerTick(mb,dt)) continue;
       if(trollTick(mb,dt)) continue;
@@ -13683,13 +13685,14 @@ function camFor(m){
    word plaques off-screen, and an unreadable word is an unplayable game. The
    overworld keeps z=1 and scrolls, because there is nothing to read out there.
    screen = world * z + o. */
-function viewFor(m){ if(location.hash==='#mend-test'&&window.mendFocus&&S.scene==='stage'){const a=window.mendFocus,z=1.15;return {z,ox:VW/2-a.x*z,oy:VH/2-(a.y-65)*z};}
+function viewFor(m){ const preview=window.IceMageDummy?.view(m); if(preview)return preview; if(location.hash==='#mend-test'&&window.mendFocus&&S.scene==='stage'){const a=window.mendFocus,z=1.15;return {z,ox:VW/2-a.x*z,oy:VH/2-(a.y-65)*z};}
   if(S.scene==="over"){ const c=camFor(m); return {z:1, ox:-c.x, oy:-c.y}; }
   const wp=m.w*T, hp=m.h*T, z=Math.min(1, VW/wp, VH/hp);
   return {z, ox:Math.round((VW-wp*z)/2), oy:Math.round((VH-hp*z)/2)};
 }
 const ZERO={x:0,y:0};
 function drawArcher(cam){
+  if(window.IceMageDummy && !window.IceMageDummy.fight) return;
   /* THE WATER KEEPS THE BODY. Drowning already gets its own moment - the splash plays out over
      the whole DROWN_DELAY window (see drownCheck() and spawnSplash()'s notes) - but once that
      moment is over and the results panel is the thing on screen, a player who died to the water
@@ -14107,7 +14110,7 @@ function render(){
     Glowburst.ground(); SpiritBoss.ground(); broodGround(); minoGround(cam); turtGround(cam); skFxGround(cam); if(window.FirstJob)FirstJob.ground();  /* V7: frost spreads under bodies; plaques are still drawn last. */
     if(window.StormwardFX)StormwardFX.drawGround(cam);
     const wraith=window.WraithDemo?.actor();
-    const order=(wraith?[...mobs,wraith]:[...mobs]).sort((a,b)=>a.y-b.y);
+    const order=(wraith&&!wraith.wraithPractice?[...mobs,wraith]:[...mobs]).sort((a,b)=>a.y-b.y);
     let drawn=false;
     for(const mb of order){
       if(mb.door) continue;        /* drawn with the terrain, see §7 */
@@ -14183,7 +14186,8 @@ function render(){
           sprite(key,frame,x,y,flip);g.restore();
         }else sprite(key,frame,x,y,flip);
       };
-      if(window.CrystalTurtle && CrystalTurtle.body(mb,wx,wy)){}
+      if(window.IceMageDummy?.body(mb,wx,wy)){}
+      else if(window.CrystalTurtle && CrystalTurtle.body(mb,wx,wy)){}
       else if(window.Blightmother && Blightmother.body(mb,wx,wy)){}
       else if(broodDrawBody(mb,wx,wy)){ /* v82: eggs and half-size original Spiderlings */ }
       else if(trollBody(mb,wx,wy)){}

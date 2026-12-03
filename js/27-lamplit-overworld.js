@@ -259,7 +259,11 @@
   const ctx=m.canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
   const lights=[],lanterns=placeLanterns(m,items);
   let count=0;
-  for(const lantern of lanterns)lights.push({x:lantern.x+(lantern.flip?-9:9),y:lantern.y-7,radius:lanternLightRadius,strength:.53});
+  for(const lantern of lanterns){
+   // Block the post at ground level while leaving space beneath the hanging lamp.
+   m.solShapes.push({cx:Math.round(lantern.x),cy:Math.round(lantern.y)-2,rx:9,ry:8});
+   lights.push({x:lantern.x+(lantern.flip?-9:9),y:lantern.y-7,radius:lanternLightRadius,strength:.53});
+  }
   const lightField=makeLightField(m.canvas,lights);
   shadeSurface(ctx,lightField);
   for(const it of items){

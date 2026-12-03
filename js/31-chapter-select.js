@@ -13,11 +13,11 @@
   const next = root.querySelector('[data-direction="1"]');
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const palette = {
-    I:    ["The Minotaur",       "assets/chapter-select/minotaur.webp",    "#819d78", "#354b38"],
-    II:   ["The Black Gate Turtle", "assets/chapter-select/turtle.webp", "#c58450", "#653c27"],
-    III:  ["The Blightmother",    "assets/chapter-select/blightmother.webp", "#879761", "#3b4930"],
+    I:    ["The Minotaur",       "assets/chapter-select/chapter-i-armored-boss.webp",    "#819d78", "#354b38"],
+    II:   ["The Black Gate Turtle", "assets/chapter-select/turtle-misty.webp", "#c58450", "#653c27"],
+    III:  ["The Blightmother",    "assets/chapter-select/chapter-iii-poison.webp", "#879761", "#3b4930"],
     IV:   ["The Shaman",          "assets/chapter-select/shaman.webp",     "#727087", "#303d58"],
-    V:    ["The Skull",           "assets/chapter-select/skull.webp",      "#b87d4f", "#483430"],
+    V:    ["The Skull",           "assets/chapter-select/lamplit-vaults-portrait.webp",      "#b87d4f", "#483430"],
     VI:   ["The Lizard",          "assets/chapter-select/lizard.webp",     "#638f83", "#234637"],
     VII:  ["The Gatehouse Reaper","assets/chapter-select/reaper.webp",     "#738391", "#364346"],
     VIII: ["The Troll Marshal",  "assets/chapter-select/marshal.webp",    "#a68963", "#483932"]
@@ -61,6 +61,15 @@
     if (chapter.art) {
       const portrait = new Image();
       portrait.className = "kw-portrait";
+      if (chapter.key === "I" || chapter.key === "II" || chapter.key === "III") portrait.classList.add("kw-portrait-cover");
+      if (chapter.key === "I") portrait.style.objectPosition = "center 65%";
+      if (chapter.key === "III") portrait.style.objectPosition = "center 29%";
+      if (chapter.key === "V") {
+        portrait.classList.add("kw-portrait-cover");
+        portrait.style.objectPosition = "center 20%";
+        portrait.style.transformOrigin = "45% 12%";
+        portrait.style.transform = "translateX(-50%) scale(1.23)";
+      }
       portrait.alt = "";
       portrait.draggable = false;
       portrait.decoding = "async";
@@ -308,4 +317,13 @@
       if (animate) playUnlock(index);
     }
   };
+
+  const previewChapter = {"#chapter-ii-preview":"II", "#chapter-iii-preview":"III", "#chapter-v-preview":"V"}[location.hash];
+  if (previewChapter) {
+    const chapter = chapters.findIndex(({key}) => key === previewChapter);
+    if (chapter >= 0) {
+      S.prog[chapter].unlocked = Math.max(1, S.prog[chapter].unlocked);
+      window.ChapterSelector.open(chapter);
+    }
+  }
 })();

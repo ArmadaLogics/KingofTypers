@@ -21,7 +21,7 @@
       "path": "js/01-game.js",
       "tag": "script",
       "attributes": " ",
-      "generatedTag": "<script  src=\"js/01-game.js?v=132.18-wraith-demo\"></script>"
+      "generatedTag": "<script  src=\"js/01-game.js?v=132.18-wraith-fight\"></script>"
     },
     {
       "path": "js/02-brood-boss.js",
@@ -225,7 +225,19 @@
       "path": "js/32-wraith-demo.js",
       "tag": "script",
       "attributes": " ",
-      "generatedTag": "<script src=\"js/32-wraith-demo.js?v=2\"></script>"
+      "generatedTag": "<script src=\"js/32-wraith-demo.js?v=18\"></script>"
+    },
+    {
+      "path": "js/33-ice-mage-dummy.js",
+      "tag": "script",
+      "attributes": " ",
+      "generatedTag": "<script src=\"js/33-ice-mage-dummy.js\"></script>"
+    },
+    {
+      "path": "js/34-hooded-archer-run.js",
+      "tag": "script",
+      "attributes": "",
+      "generatedTag": "<script src=\"js/34-hooded-archer-run.js\"></script>"
     }
   ],
   "styles": [
@@ -2076,6 +2088,12 @@
       "mime": "image/webp"
     },
     {
+      "path": "assets/chapter-select/chapter-iii-poison.webp",
+      "bytes": 92420,
+      "sha256": "3cc1869d8106953868b0b443efb405963c658907f44191603a110423e2e520ec",
+      "mime": "image/webp"
+    },
+    {
       "path": "assets/chapter-select/lizard.webp",
       "bytes": 1276,
       "sha256": "6a3e23f8dc0e1cc98762109c6fc47f4c632de39587628d87d294b307f26d7b42",
@@ -2091,6 +2109,12 @@
       "path": "assets/chapter-select/minotaur.webp",
       "bytes": 2000,
       "sha256": "50897e608f17969508dff20d9b8b745ccae2c88b168035de721735847d877e8c",
+      "mime": "image/webp"
+    },
+    {
+      "path": "assets/chapter-select/chapter-i-armored-boss.webp",
+      "bytes": 172744,
+      "sha256": "edb979238298c7dfc6b9bf4d3c7cf779bbcb0fc3226e5e04fcc69e146a2430d5",
       "mime": "image/webp"
     },
     {
@@ -2112,9 +2136,21 @@
       "mime": "image/webp"
     },
     {
+      "path": "assets/chapter-select/lamplit-vaults-portrait.webp",
+      "bytes": 173882,
+      "sha256": "7970c745394413d73325578adc8d2d8bf4997463cd0c7fe234a52555c816b73f",
+      "mime": "image/webp"
+    },
+    {
       "path": "assets/chapter-select/turtle.webp",
       "bytes": 2008,
       "sha256": "8f697a367670842a6b69503244389008fb5e75446e6621dfa1a2ba352ad5e085",
+      "mime": "image/webp"
+    },
+    {
+      "path": "assets/chapter-select/turtle-misty.webp",
+      "bytes": 204740,
+      "sha256": "1e43db740fe93079b3c6fb3d0ee8c7b7675af2275d0944dc5703f71347549750",
       "mime": "image/webp"
     },
     {
@@ -2176,6 +2212,66 @@
       "path": "assets/bosses/threefold-wraith/teal-float-walk.png",
       "bytes": 436717,
       "sha256": "1453feb113454cbdebf3c595d3629f09d3bc0795091a83541a74f0c52bed8d24"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/bosses/threefold-wraith/chasing-shadow.png",
+      "bytes": 18014,
+      "sha256": "2c98296b3dfc2e25abe62756207e596be42305a7ea6845f5029bb57bb7fcb3f7"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/bosses/threefold-wraith/recall-pose.png",
+      "bytes": 19429,
+      "sha256": "047c8982c0c97d476f186ad8aae79137be549da37730afa2304aef67fad3d5bb"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/bosses/threefold-wraith/recall-pool.png",
+      "bytes": 622,
+      "sha256": "cd0f5748e6237cfad2b214d92503fe5b4b477c5e6421a3a5b3c17fdc0dd4e7ac"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/bosses/threefold-wraith/teal-float-walk-matched.png",
+      "bytes": 338789,
+      "sha256": "25f2b3308cd894a1b158251cb8a61906d2bd1d765335644dac0bdaff78ac2305"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/bosses/threefold-wraith/recall-pose-matched.png",
+      "bytes": 18867,
+      "sha256": "efab4945564339d91317a219d5e54f5f69800f07c5cebe79aee0962b7c0710c8"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/bosses/threefold-wraith/recall-gesture.png",
+      "bytes": 113389,
+      "sha256": "4cf5cf8341067361c5633fb2a988608a2aad7f37576663bfca047c2a96e47d73"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/bosses/threefold-wraith/recall-arm-lift.png",
+      "bytes": 140011,
+      "sha256": "8207cc1d77fb09522f054b34b870b18c74106d6381d1b729cf7883d6856f0364"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/bosses/threefold-wraith/recall-beckon.png",
+      "bytes": 317677,
+      "sha256": "5437513357b91fbbbada60a66131123584b10579f757dbd85937a4fe9c6f4111"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/previews/hooded-archer/idle.png",
+      "bytes": 97145,
+      "sha256": "233da8c27bf11df00115365de75c7521ed24f8fbf2fe807c39a58f21dc1e03d4"
+    },
+    {
+      "mime": "image/png",
+      "path": "assets/previews/hooded-archer/run.png",
+      "bytes": 35429,
+      "sha256": "97d5ca69c3fb6dbb3e7944c09198a19ae6b7d30d39c01f6f9b66bba0dafbca54"
     }
   ],
   "files": [
@@ -3131,8 +3227,8 @@
     },
     {
       "path": "js/00-preview-storage.js",
-      "bytes": 720,
-      "sha256": "061ffa40f44133a7916fd141b6cfa5f7b977c113228e7f71b28e98becf38ce60"
+      "bytes": 804,
+      "sha256": "c094f1b9a9ade7606a8094efa3a7a2cc3991e35179218f5a033b4b7c93cc611d"
     },
     {
       "path": "css/game.css",
@@ -3146,8 +3242,8 @@
     },
     {
       "path": "js/01-game.js",
-      "bytes": 1375153,
-      "sha256": "1099a9c75552b39afff5df25a405c0acd67193202e56d1b7ea86dfcfe8883004"
+      "bytes": 1376990,
+      "sha256": "f5e017a22d1adb72dfc26b93189fe2af55e2c1a2b78ddbc9120a0796dd609a65"
     },
     {
       "path": "js/02-brood-boss.js",
@@ -3216,8 +3312,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 4889,
-      "sha256": "49d042011c048a1292f0ada3ddff4d251cf74d7d3eddb9ec5e9096305cf2a681"
+      "bytes": 5006,
+      "sha256": "1e372581e22fb403f842ec969f5a8826137ee1ac2bb6de9afa0809b0cb02df27"
     },
     {
       "path": ".nojekyll",
@@ -3316,8 +3412,8 @@
     },
     {
       "path": "js/22-turtle-ball-demo.js",
-      "bytes": 3039,
-      "sha256": "fa745c1dccd765f0f8abbb8319bea60ed77451dd04ab896d78fc77ca18386ffd"
+      "bytes": 4378,
+      "sha256": "d48178164fb6b4e41014cde6a20020661982da5d64170dbf8ed749f2f8201a8b"
     },
     {
       "path": "js/23-mastery-gate.js",
@@ -3936,13 +4032,13 @@
     },
     {
       "path": "css/chapter-select.css",
-      "bytes": 14486,
-      "sha256": "c41d18924e068c0229959146d8aa9c26fca3b4e72ab7998c7509622157cde5eb"
+      "bytes": 14783,
+      "sha256": "ae46dd8ba8ec95ee95c08739be7a1e2cf5c9c533b3fd34897bfe167c7002975d"
     },
     {
       "path": "js/31-chapter-select.js",
-      "bytes": 13087,
-      "sha256": "948f3e3eda9efab29df2e6f3b1808a131f393b9f2701a920a450e6dadee4a15a"
+      "bytes": 14055,
+      "sha256": "98d0e1018d2476ece7fa614392e6bad578befc4875ce694b698c0f0bd031e7d5"
     },
     {
       "path": "assets/chapter-select/backdrop.webp",
@@ -3953,6 +4049,11 @@
       "path": "assets/chapter-select/blightmother.webp",
       "bytes": 68286,
       "sha256": "1ecdeecaa1d984a20c48559233b42262214aec5422f3054f4fcf3d7ccb76e2b0"
+    },
+    {
+      "path": "assets/chapter-select/chapter-iii-poison.webp",
+      "bytes": 92420,
+      "sha256": "3cc1869d8106953868b0b443efb405963c658907f44191603a110423e2e520ec"
     },
     {
       "path": "assets/chapter-select/lizard.webp",
@@ -3970,6 +4071,11 @@
       "sha256": "50897e608f17969508dff20d9b8b745ccae2c88b168035de721735847d877e8c"
     },
     {
+      "path": "assets/chapter-select/chapter-i-armored-boss.webp",
+      "bytes": 172744,
+      "sha256": "edb979238298c7dfc6b9bf4d3c7cf779bbcb0fc3226e5e04fcc69e146a2430d5"
+    },
+    {
       "path": "assets/chapter-select/reaper.webp",
       "bytes": 1214,
       "sha256": "1157d7a5f50d1e93f82cd2529edae4b58c4663414de3875c1c85b9704831b506"
@@ -3985,9 +4091,19 @@
       "sha256": "42d04d13fda677608e56e0a78f214628171602108e74147f206d9b911b14c78b"
     },
     {
+      "path": "assets/chapter-select/lamplit-vaults-portrait.webp",
+      "bytes": 173882,
+      "sha256": "7970c745394413d73325578adc8d2d8bf4997463cd0c7fe234a52555c816b73f"
+    },
+    {
       "path": "assets/chapter-select/turtle.webp",
       "bytes": 2008,
       "sha256": "8f697a367670842a6b69503244389008fb5e75446e6621dfa1a2ba352ad5e085"
+    },
+    {
+      "path": "assets/chapter-select/turtle-misty.webp",
+      "bytes": 204740,
+      "sha256": "1e43db740fe93079b3c6fb3d0ee8c7b7675af2275d0944dc5703f71347549750"
     },
     {
       "path": "assets/biomes/guttered-vaults/terrain-natural-v3.png",
@@ -4051,8 +4167,8 @@
     },
     {
       "path": "js/32-wraith-demo.js",
-      "bytes": 5411,
-      "sha256": "e9ca791cd0492456b00715f66deb29e964e767f6ef49c6de7661dc1e1845b805"
+      "bytes": 16495,
+      "sha256": "99a941032bebf0bb7939251033de3b4392147a58781abce9214ecdd65de948f7"
     },
     {
       "path": "tools/play.ps1",
@@ -4066,13 +4182,103 @@
     },
     {
       "path": "README.md",
-      "bytes": 15682,
-      "sha256": "c34f6a224f71cc869c21e56da10c4221a1920f4f757fa84f6461978f53d9f230"
+      "bytes": 15724,
+      "sha256": "a9e55f32e6f78d8ebfb2d87a247934e4e0f3b2b112ebf31bfa77bf7d64a56c29"
     },
     {
       "path": "assets/bosses/threefold-wraith/teal-float-walk.png",
       "bytes": 436717,
       "sha256": "1453feb113454cbdebf3c595d3629f09d3bc0795091a83541a74f0c52bed8d24"
+    },
+    {
+      "path": "js/33-ice-mage-dummy.js",
+      "bytes": 4769,
+      "sha256": "74b9d875bf19a0fa15aa5e3086539f0933431a00b814f1aa63ca0d9f35bb224a"
+    },
+    {
+      "path": "assets/bosses/ice-mage/cast.png",
+      "bytes": 263567,
+      "sha256": "b78cda1dec160c8b7ea61dfba6828db5b2f97e5f4509495a07f3a5d194d41fb9"
+    },
+    {
+      "path": "assets/bosses/ice-mage/circle.png",
+      "bytes": 27311,
+      "sha256": "4ae46e638056c9d2aa4e559ed179a0c07fd1ee0921f1770bf07645c682b200ae"
+    },
+    {
+      "path": "assets/bosses/ice-mage/cast-hd.png",
+      "bytes": 1150039,
+      "sha256": "7dd64450847e80f864bb024516930943b2fd657d4432e26c65ee7a2e71fcf965"
+    },
+    {
+      "path": "assets/bosses/ice-mage/walk.png",
+      "bytes": 181618,
+      "sha256": "bf528bc1e5b3a0b290bc3bbe8cef94d2986c78bf021b6a44691b859e4315f37f"
+    },
+    {
+      "path": "assets/bosses/threefold-wraith/chasing-shadow.png",
+      "bytes": 18014,
+      "sha256": "2c98296b3dfc2e25abe62756207e596be42305a7ea6845f5029bb57bb7fcb3f7"
+    },
+    {
+      "path": "assets/bosses/threefold-wraith/recall-pose.png",
+      "bytes": 19429,
+      "sha256": "047c8982c0c97d476f186ad8aae79137be549da37730afa2304aef67fad3d5bb"
+    },
+    {
+      "path": "assets/bosses/threefold-wraith/recall-pool.png",
+      "bytes": 622,
+      "sha256": "cd0f5748e6237cfad2b214d92503fe5b4b477c5e6421a3a5b3c17fdc0dd4e7ac"
+    },
+    {
+      "path": "assets/bosses/threefold-wraith/teal-float-walk-matched.png",
+      "bytes": 338789,
+      "sha256": "25f2b3308cd894a1b158251cb8a61906d2bd1d765335644dac0bdaff78ac2305"
+    },
+    {
+      "path": "assets/bosses/threefold-wraith/recall-pose-matched.png",
+      "bytes": 18867,
+      "sha256": "efab4945564339d91317a219d5e54f5f69800f07c5cebe79aee0962b7c0710c8"
+    },
+    {
+      "path": "assets/bosses/threefold-wraith/recall-gesture.png",
+      "bytes": 113389,
+      "sha256": "4cf5cf8341067361c5633fb2a988608a2aad7f37576663bfca047c2a96e47d73"
+    },
+    {
+      "path": "assets/bosses/threefold-wraith/recall-arm-lift.png",
+      "bytes": 140011,
+      "sha256": "8207cc1d77fb09522f054b34b870b18c74106d6381d1b729cf7883d6856f0364"
+    },
+    {
+      "path": "assets/bosses/threefold-wraith/recall-beckon.png",
+      "bytes": 317677,
+      "sha256": "5437513357b91fbbbada60a66131123584b10579f757dbd85937a4fe9c6f4111"
+    },
+    {
+      "path": "wraith-fight.html",
+      "bytes": 320,
+      "sha256": "bed25cdaf44de06505346a5f39c2bfb49688e5fed5e83c102a06379e096575f4"
+    },
+    {
+      "path": "assets/previews/hooded-archer/idle.png",
+      "bytes": 97145,
+      "sha256": "233da8c27bf11df00115365de75c7521ed24f8fbf2fe807c39a58f21dc1e03d4"
+    },
+    {
+      "path": "assets/previews/hooded-archer/run.png",
+      "bytes": 35429,
+      "sha256": "97d5ca69c3fb6dbb3e7944c09198a19ae6b7d30d39c01f6f9b66bba0dafbca54"
+    },
+    {
+      "path": "js/34-hooded-archer-run.js",
+      "bytes": 1156,
+      "sha256": "c580e9f8562c79e6f78267eb21afb74edfca48c2b26d44cfcca4589ac38aef74"
+    },
+    {
+      "path": "archer-run.html",
+      "bytes": 297,
+      "sha256": "38e90d3331cde7df7420052204684b9373c425730706074afb3fc42618c2a181"
     }
   ],
   "release": {
