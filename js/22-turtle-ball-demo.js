@@ -32,13 +32,14 @@ if(['#turtle-ball-demo','#turtle-wall-demo','#crystal-turtle-demo'].includes(loc
  const status=document.createElement('div');status.id='turtle-ball-status';panel.appendChild(status);
  const actions=[['Replay freezing Downpour',()=>demo.restart(true)],['Full turtle fight',()=>demo.restart(false)]];
  if(crystal){
-  demo.skill=function(kind){
+  demo.skill=function(kind, phase=1){
    if(!['snap','spit','slide','downpour'].includes(kind))return;
    demo.restart(false);const m=demo.boss;
+   m.boss.phase=phase;
    if(kind==='snap')for(let i=0;i<16;i++){const distance=120,a=i*Math.PI/8,x=P.x+Math.cos(a)*distance,y=P.y+Math.sin(a)*distance,c=cellAt(W,x,y);if(c?.level===P.level&&twRoom(x,y)){m.x=x;m.y=y;break;}}
    if(kind==='downpour')turtWaterBall(m,m.boss);else turtStart(m,m.boss,kind,1);
   };
-  actions.push(['Bite',()=>demo.skill('snap')],['Water spit',()=>demo.skill('spit')],['Shell slide',()=>demo.skill('slide')],['Freezing Downpour',()=>demo.skill('downpour')]);
+  actions.push(['Bite',()=>demo.skill('snap')],['Water spit',()=>demo.skill('spit')],['Three-shot water spit',()=>demo.skill('spit',2)],['Shell slide',()=>demo.skill('slide')],['Freezing Downpour',()=>demo.skill('downpour')]);
  }
  actions.push(['Pause / Resume',()=>{if(S.card)cardClose();else showCard({name:'Water ball preview paused',sheet:null,lines:['Press Enter or Pause / Resume to continue.']});}]);
  for(const [label,action]of actions){
